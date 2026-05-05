@@ -58,9 +58,6 @@ def build_context():
       - the evaluation (relinearization) key (needed for EvalMult)
       - rotation keys for shifts [1, 2, 4] (needed for the log-depth
         tree-sum used in Experiments 2 and 3)
-
-    Context setup is a one-off cost: once we have the keys, we can do
-    as many homomorphic operations as we want (up to the depth budget).
     """
     params = CCParamsCKKSRNS()
     params.SetMultiplicativeDepth(MULT_DEPTH)
@@ -81,7 +78,7 @@ def build_context():
     cc.Enable(PKESchemeFeature.LEVELEDSHE)
     cc.Enable(PKESchemeFeature.ADVANCEDSHE)
 
-    # ----- key generation, with per-step timing -----
+    # Key generation, with per-step timing
     t0 = time.perf_counter()
     keys = cc.KeyGen()
     t_keygen = (time.perf_counter() - t0) * 1000
