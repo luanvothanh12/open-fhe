@@ -1,0 +1,61 @@
+# ======================================================================
+# CKKS experiments log
+# timestamp   : 2026-05-05T13:31:20
+# platform    : Linux-6.17.0-20-generic-x86_64-with-glibc2.39
+# machine     : x86_64 / x86_64
+# python      : 3.12.3
+# openfhe     : 1.5.1
+# log file    : logs/ckks_experiments_20260505_133120.log
+# ======================================================================
+
+[ctx] ring dimension N       = 16384
+[ctx] num available slots    = 8192
+[ctx] multiplicative depth   = 5
+[ctx] scaling mod size (Δ)   = 2^50
+[ctx] first mod size (q_L)   = 2^60
+[ctx] KeyGen                 = 8.0 ms
+[ctx] EvalMult+RotateKeyGen  = 50.5 ms
+
+============================================================
+Experiment 1: vector addition + element-wise multiplication
+============================================================
+encrypt (per ct)             = 6.93 ms
+EvalAdd                      = 0.413 ms
+EvalMult (+relin +rescale)   = 8.32 ms
+decrypt                      = 5.09 ms
+err_inf add                  = 4.52e-12
+err_inf mult                 = 9.55e-12
+level of cx                  = 0
+level of cadd                = 0  (add does not consume a level)
+level of cmul                = 0  (mult consumes one level)
+
+============================================================
+Experiment 2: encrypted dot product
+============================================================
+full dot product             = 102.81 ms
+  per rotation (avg)         = 20.37 ms
+got                          = 112.200000
+expected                     = 112.200000
+err_abs                      = 2.04e-11
+level of result              = 0  (1 mult only, rotations don't cost a level)
+
+============================================================
+Experiment 3: slot summation via log2(n) rotations
+============================================================
+slot-sum (3 rot + 3 add)     = 31.34 ms
+got                          = 39.600000
+expected                     = 39.600000
+err_abs                      = 6.82e-13
+
+============================================================
+Experiment 4: polynomial evaluation of degree 3
+============================================================
+Horner eval (deg 3)          = 17.50 ms
+level of result              = 2 / 5 budget
+err_inf                      = 2.34e-13
+sample got[0..3]             = ['0.519050', '0.552350', '0.581250', '0.608150']
+sample exp[0..3]             = ['0.519050', '0.552350', '0.581250', '0.608150']
+EvalPoly (library)           = 22.12 ms
+level after EvalPoly         = 2
+err_inf                      = 2.55e-13
+

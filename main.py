@@ -1,7 +1,3 @@
-"""
-CKKS Weekly Report — Experiments 1–4
-"""
-
 import logging
 import platform
 import time
@@ -382,9 +378,9 @@ def main() -> None:
     log_environment()
     cc, keys = build_context()
     cx, cy = experiment_1(cc, keys)
-    # experiment_2(cc, keys, cx, cy)
-    # experiment_3(cc, keys, cx)
-    # experiment_4(cc, keys)
+    experiment_2(cc, keys, cx, cy)
+    experiment_3(cc, keys, cx)
+    experiment_4(cc, keys)
 
 
 if __name__ == "__main__":
